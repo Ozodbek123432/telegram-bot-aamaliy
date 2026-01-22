@@ -16,15 +16,9 @@ soup = BeautifulSoup(data, "html.parser")
 main_block = soup.find("div", class_="row")
 block = main_block.find_all("div", class_="col-6")
 for product in block:
-    image = product.find("img", class_="img-fluid")['data-src']
-    product_name = product.find("span", class_="product__item__info-title").get_text()
-    product_price = product.find("span", class_="product__item-price").get_text()
-    product_credit = product.find("div", class_="installment__price").get_text()
-    product_list.append({
-        "Kampyuter nomi": product_name,
-        "Kompyuter rasmi": image,
-        "Kompyuter narxi": product_price,
-        "Kompyuter credit": product_credit
-    })
+    image = "imge"
+    product_name = "nome"
+    product_price = "price"
+    product_credit = "credito"
 
 print(product_list)

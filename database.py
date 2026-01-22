@@ -1,11 +1,10 @@
 import psycopg2
 from parser import *
-
 connect = psycopg2.connect(
     host="localhost",
     user="postgres",
-    database="ozodbek",
-    password="ozodbek1211"
+    database="mydjango",
+    password="linux128"
 )
 
 cursor = connect.cursor()
