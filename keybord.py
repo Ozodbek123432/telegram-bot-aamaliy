@@ -8,25 +8,37 @@ def info():
 #-----------------------------------admin------------------------------------
 def admin_reply():
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    add_admin = types.KeyboardButton(text='admin qoshish')
-    describe = types.KeyboardButton(text='describe')
+    add_admin = types.KeyboardButton(text="adminlarni taxrisrlash")
+    describe = types.KeyboardButton(text='videolarni taxrisrlash')
     keyboard.add(add_admin)
     keyboard.add(describe)
     return keyboard
 
-                #||#
 def describe():
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    add_movie = types.KeyboardButton(text='qoshish')
-    destroy = types.KeyboardButton(text='destroy')
-    view = types.KeyboardButton(text='korish')
-    keyboard.add(add_movie,destroy,view)
+    add_movie = types.KeyboardButton(text="qo'shish")
+    view = types.KeyboardButton(text="ko‘rish")
+    back = types.KeyboardButton(text='Ortga')
+    keyboard.add(add_movie,view)
+    keyboard.add(back)
     return keyboard
 
 def admin_adds():
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
     admin_list = types.KeyboardButton(text='adminlar')
-    add_admin= types.KeyboardButton(text='adminqosh')
-    admin_destroy = types.KeyboardButton(text='adminochrish')
+    add_admin= types.KeyboardButton(text="admin qo'shish")
+    admin_destroy = types.KeyboardButton(text='admin o‘chirish')
+    back = types.KeyboardButton(text='Ortga')
     keyboard.add(admin_list,add_admin,admin_destroy)
+    keyboard.add(back)
+    return keyboard
+
+#-----------------------------------------inline----------------------------------------------
+def admin_adds_inline():
+    keyboard = types.InlineKeyboardMarkup(row_width=1)  # 1 ustunda
+    admin_list = types.InlineKeyboardButton(text='👥 Adminlar',callback_data='show_admins')
+    add_admin = types.InlineKeyboardButton(text='➕ Admin qo\'shish',callback_data='add_admin')
+    admin_destroy = types.InlineKeyboardButton(text='🗑️ Admin o\'chirish',callback_data='remove_admin')
+
+    keyboard.add(admin_list, add_admin, admin_destroy)
     return keyboard
