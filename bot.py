@@ -150,9 +150,32 @@ def vidio_id(message):
 
 def vidio_id(message):
     chat_id = message.chat.id
+
+    # Agar matn bo'lmasa (masalan rasm yuborsa) → e'tibor bermaymiz yoki xato beramiz
+    if not message.text:
+        bot.send_message(chat_id, "Matn kiriting yoki «Ortga» deb yozing.")
+        bot.register_next_step_handler(message, vidio_id)
+        return
+
     user_input = message.text.strip()
+
+    # "Ortga" tugmasi tekshiruvi – eng birinchi!
+    if user_input.lower() in ["ortga", "orqaga", "🔙 ortga"]:  # turli variantlar uchun
+        bot.send_message(
+            chat_id,
+            "Videolarni tahrirlash bo'limiga qaytdingiz.",
+            reply_markup=describe()  # yoki admin_vido_buld klaviaturasi
+        )
+        bot.register_next_step_handler(message, admin_vido_buld)  # yoki admin_menu
+        return
+
+    # Endi raqam tekshiruvi
     if not user_input.isdigit():
-        bot.send_message(chat_id, "🆔 Faqat raqam kiriting!\nortga qaytish uchun id kritib keyingi bilmga oting",reply_markup=describe())
+        bot.send_message(
+            chat_id,
+            "🆔 Faqat raqam kiriting!\n\nOrqaga qaytish uchun «Ortga» deb yozing.",
+            reply_markup=describe()
+        )
         bot.register_next_step_handler(message, vidio_id)
         return
 
@@ -162,21 +185,18 @@ def vidio_id(message):
         bot.send_message(
             chat_id,
             f"❌ ID {new_id} allaqachon mavjud!\n"
-            "Iltimos, boshqa ID kiriting:"
+            "Iltimos, boshqa ID kiriting yoki «Ortga» deb yozing:",
+            reply_markup=describe()
         )
         bot.register_next_step_handler(message, vidio_id)
         return
 
-    else:
-        USED_IDS.add(new_id)
-        movie_data = {'id': new_id}
-        bot.send_message(chat_id, "🎬 Kino nomini kiriting:")
-        bot.register_next_step_handler(message, vido_name, movie_data)
-        return
+    # Yangi ID – davom ettiramiz
+    USED_IDS.add(new_id)
+    movie_data = {'id': new_id}
 
-
+    bot.send_message(chat_id, "🎬 Kino nomini kiriting:")
     bot.register_next_step_handler(message, vido_name, movie_data)
-    return
 
 def vido_name(message, movie_data):
     if message.text == "Ortga":

@@ -1,5 +1,12 @@
 from telebot import types
 
+def admin_repl():
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    markup.add("Adminlarni tahrirlash", "Videolarni tahrirlash")
+    markup.add("Kanallarni boshqarish")   # ← yangi
+    markup.add("Ortga")
+
+    return markup
 def info():
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
     cod = types.KeyboardButton(text='cod')
