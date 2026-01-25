@@ -1,14 +1,17 @@
-from email import message
-
-from parser import *  # agar kerak bo'lmasa o'chirib qo'yish mumkin
-from telebot import TeleBot, types
+from telebot import TeleBot
 from keybord import *  # fayl nomi to'g'ri ekanligiga ishonch hosil qiling
+import bot_user
 
 # ------------------------------------ TeleBot ---------------------------------------------
+
 TOKEN = "8203806782:AAENlHUjOpa_QHg0Uq4iSxWwcH98GA3TU58"
-TARGET_USERNAMES = ['Ergashev_Azim', 'Dev_2077']
+
+TARGET_USERNAMES = ['Ergashev_Azim']
+
 CHANNEL_ID = "@hackerdeveloper01"
-# CURRENT_ID = 1
+
+CHANNEL_USERNAME = "@hackerdeveloper01"
+
 USED_IDS = set()
 
 bot = TeleBot(TOKEN)
@@ -20,6 +23,7 @@ def start(message):
     username = message.from_user.username
 
     if username in TARGET_USERNAMES:
+        # 👤 Admin
         bot.send_message(
             chat_id,
             "Hush kelibsiz, Admin!",
@@ -28,20 +32,19 @@ def start(message):
         bot.register_next_step_handler(message, admin_menu)
         return
     else:
-        bot.send_message(
-            chat_id,
-            "Assalomu alaykum!\nKino botimizga xush kelibsiz.\n"
-            "Agar kod bilan topmoqchi bo'lsangiz «Kod» tugmasini bosing.",
-            reply_markup=info()
-        )
-        bot.register_next_step_handler(message, cod)
-        return
+        user_id = message.from_user.id
+        try:
+            member = bot.get_chat_member(CHANNEL_USERNAME, user_id)
+            if member.status in ['member', 'administrator', 'creator']:
+                bot.send_message(message.chat.id, "✅ Siz ushbu kanalga obuna bo'ldingiz!",reply_markup=info())
+                bot.register_next_step_handler(message, lambda msg: bot_user.cod(msg, bot))
+                return
+            else:
+                bot.send_message(message.chat.id, "❌ Siz hali ushbu kanalga obuna bo'lmagansiz.",reply_markup=channel_keyboard())
+        except Exception as e:
+            bot.send_message(message.chat.id, f"⚠️ Xato: {str(e)}")
 
 
-def cod(message):
-    chat_id = message.chat.id
-    if message.text == "cod":
-        bot.send_message(chat_id, "Raqamni kiriting:")
 
 # ------------------------------- Admin panel --------------------------------
 
@@ -190,8 +193,6 @@ def vidio_id(message):
         )
         bot.register_next_step_handler(message, vidio_id)
         return
-
-    # Yangi ID – davom ettiramiz
     USED_IDS.add(new_id)
     movie_data = {'id': new_id}
 

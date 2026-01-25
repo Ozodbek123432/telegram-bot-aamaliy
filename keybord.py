@@ -1,4 +1,13 @@
 from telebot import types
+from bot import CHANNEL_USERNAME
+
+def channel_keyboard():
+        markup = types.InlineKeyboardMarkup(row_width=1)
+        markup.add(
+            types.InlineKeyboardButton("📢 @hackerdeveloper01", url="https://t.me/hackerdeveloper01"),
+            types.InlineKeyboardButton("✅ Obuna bo'ldim", callback_data="check_sub")
+        )
+        return markup
 
 def admin_repl():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
@@ -10,9 +19,14 @@ def admin_repl():
 def info():
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
     cod = types.KeyboardButton(text='cod')
-    keyboard.add(cod)
+    nanme = types.KeyboardButton(text='nanme')
+    complaint = types.KeyboardButton(text='complaint')
+    keyboard.add(cod,nanme)
+    keyboard.add(complaint)
     return keyboard
+
 #-----------------------------------admin------------------------------------
+
 def admin_reply():
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
     add_admin = types.KeyboardButton(text="adminlarni taxrisrlash")
