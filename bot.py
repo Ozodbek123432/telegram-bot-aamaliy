@@ -1,16 +1,21 @@
 from telebot import TeleBot
 from keybord import *  # fayl nomi to'g'ri ekanligiga ishonch hosil qiling
 import bot_user
+import json
+import os
 
 # ------------------------------------ TeleBot ---------------------------------------------
 
 TOKEN = "8203806782:AAENlHUjOpa_QHg0Uq4iSxWwcH98GA3TU58"
 
-TARGET_USERNAMES = ['Ergashev_Azim']
+TARGET_USERNAMES = ['Ergashev_Azim',]
+TARGET_USERNAMES += ["Dev_2077"]
 
 CHANNEL_ID = "@hackerdeveloper01"
 
 CHANNEL_USERNAME = "@hackerdeveloper01"
+
+MOVIES_FILE = 'movies.json'
 
 USED_IDS = set()
 
@@ -249,10 +254,24 @@ def vidio_genre(message, movie_data):
         return
 
 
+
+
+
+def save_movie(movie_data):
+    """Kinoni JSON fayliga saqlash"""
+    if os.path.exists(MOVIES_FILE):
+        with open(MOVIES_FILE, 'r', encoding='utf-8') as f:
+            movies = json.load(f)
+    else:
+        movies = []
+    movies.append(movie_data)
+    with open(MOVIES_FILE, 'w', encoding='utf-8') as f:
+        json.dump(movies, f, ensure_ascii=False, indent=2)
+
 def vidio_upload(message, movie_data):
     chat_id = message.chat.id
 
-    # "Ortga" tugmasi tekshiruvi (faqat matn uchun)
+    # "Ortga" tugmasi
     if message.content_type == 'text' and message.text.strip() == "Ortga":
         bot.send_message(chat_id, "📽️ Videolarni tahrirlash bo'limiga qaytdingiz.", reply_markup=describe())
         bot.register_next_step_handler(message, admin_vido_buld)
@@ -268,16 +287,29 @@ def vidio_upload(message, movie_data):
                 f"📝 Qisqa tarif: {movie_data['description']}\n\n"
                 f"👉 @sizning_bot_username"
             )
-            bot.send_video(CHANNEL_ID, message.video.file_id, caption=channel_caption)
-            bot.send_message(chat_id, f"✅ Kino qo'shildi! ID: {movie_data['id']}", reply_markup=describe())
-            bot.register_next_step_handler(message, admin_vido_buld)  # 👈 video tahrirlash menyusiga qaytish
+            # Kanalga video yuborish
+            sent_message = bot.send_video(CHANNEL_ID, message.video.file_id, caption=channel_caption)
+
+            # 🔸 Muhim: Telegram bergan message_id ni saqlash
+            movie_data['message_id'] = sent_message.message_id
+
+            # 🔸 JSON fayliga saqlash
+            save_movie(movie_data)
+
+            bot.send_message(
+                chat_id,
+                f"✅ Kino qo'shildi! ID: {movie_data['id']}",
+                reply_markup=describe()
+            )
+            bot.register_next_step_handler(message, admin_vido_buld)
             return
+
         except Exception as e:
             bot.send_message(chat_id, f"❌ Xato: {str(e)}")
             bot.register_next_step_handler(message, admin_vido_buld)
             return
 
-    # Boshqa hamma narsa — xato
+    # Boshqa formatlar — xato
     bot.send_message(
         chat_id,
         "⚠️ Faqat video yuboring!\n"
@@ -285,7 +317,6 @@ def vidio_upload(message, movie_data):
         "https://video-converter.com"
     )
     bot.register_next_step_handler(message, vidio_upload, movie_data)
-    return
 
 
 

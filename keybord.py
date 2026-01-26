@@ -1,5 +1,5 @@
 from telebot import types
-from bot import CHANNEL_USERNAME
+
 
 def channel_keyboard():
         markup = types.InlineKeyboardMarkup(row_width=1)
@@ -13,16 +13,14 @@ def admin_repl():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     markup.add("Adminlarni tahrirlash", "Videolarni tahrirlash")
     markup.add("Kanallarni boshqarish")   # ← yangi
+
     markup.add("Ortga")
 
     return markup
 def info():
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    cod = types.KeyboardButton(text='cod')
-    nanme = types.KeyboardButton(text='nanme')
-    complaint = types.KeyboardButton(text='complaint')
-    keyboard.add(cod,nanme)
-    keyboard.add(complaint)
+    cod = types.KeyboardButton(text='krish')
+    keyboard.add(cod)
     return keyboard
 
 #-----------------------------------admin------------------------------------
@@ -53,7 +51,17 @@ def admin_adds():
     keyboard.add(admin_list,add_admin,admin_destroy)
     keyboard.add(back)
     return keyboard
+def user_menu():
+    keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    cod = types.KeyboardButton(text='Cod')
+    name = types.KeyboardButton(text='nom')
+    offer = types.KeyboardButton(text='takilf')
 
+    back = types.KeyboardButton(text='Ortga')
+    keyboard.add(cod,name)
+    keyboard.add(offer)
+    keyboard.add(back)
+    return keyboard
 #-----------------------------------------inline----------------------------------------------
 def admin_adds_inline():
     keyboard = types.InlineKeyboardMarkup(row_width=1)  # 1 ustunda
