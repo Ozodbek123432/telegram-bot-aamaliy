@@ -9,7 +9,6 @@ import os
 TOKEN = "8203806782:AAENlHUjOpa_QHg0Uq4iSxWwcH98GA3TU58"
 
 TARGET_USERNAMES = ['Ergashev_Azim',]
-TARGET_USERNAMES += ["Dev_2077"]
 
 CHANNEL_ID = "@hackerdeveloper01"
 

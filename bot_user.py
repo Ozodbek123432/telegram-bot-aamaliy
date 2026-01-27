@@ -2,18 +2,7 @@ CHANNEL_ID = "@hackerdeveloper01"
 import json
 import os
 
-def find_movie_by_id(movie_id):
-    if not os.path.exists('movies.json'):
-        return None
-    try:
-        with open('movies.json', 'r', encoding='utf-8') as f:
-            movies = json.load(f)
-        for movie in movies:
-            if movie['id'] == movie_id:
-                return movie
-    except Exception:
-        pass
-    return None
+#================================================================================================#
 def cod(message, bot):
     text = message.text.strip()
     chat_id = message.chat.id
@@ -42,3 +31,16 @@ def cod(message, bot):
     else:
         bot.send_message(chat_id, "⚠️ Faqat 'cod' yoki raqam kiriting!")
         bot.register_next_step_handler(message, lambda msg: cod(msg, bot))
+def find_movie_by_id(movie_id):
+    if not os.path.exists('movies.json'):
+        return None
+    try:
+        with open('movies.json', 'r', encoding='utf-8') as f:
+            movies = json.load(f)
+        for movie in movies:
+            if movie['id'] == movie_id:
+                return movie
+    except Exception:
+        pass
+    return None
+#================================================================================================#
