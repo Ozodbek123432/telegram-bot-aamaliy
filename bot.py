@@ -12,7 +12,7 @@ TARGET_USERNAMES = ['Ergashev_Azim',]
 
 CHANNEL_ID = "@hackerdeveloper01"
 
-CHANNEL_USERNAME = "@hackerdeveloper01"
+CHANNEL_USERNAME = "@hackerdeveloper01","@devdomclick"
 
 MOVIES_FILE = 'movies.json'
 
@@ -42,11 +42,22 @@ def start(message):
         try:
             member = bot.get_chat_member(CHANNEL_USERNAME, user_id)
             if member.status in ['member', 'administrator', 'creator']:
-                bot.send_message(message.chat.id, "✅ Siz ushbu kanalga obuna bo'ldingiz!",reply_markup=info())
+                bot.send_message(message.chat.id, "✅ Siz ushbu kanalga obuna bo'ldingiz!")
+                bot.send_message(
+                    chat_id,
+                    "👋 Assalomu alaykum!\n\n"
+                    "🎬 *KINO BOT* ga xush kelibsiz!\n\n"
+                    "Bu bot orqali siz istalgan kinoni:\n"
+                    "🔍 Kod orqali topasiz\n"
+                    "⚡ Tez va sifatli ko‘rasiz\n"
+                    "📥 Yuklab olishingiz mumkin\n\n"
+                    "🍿 Marhamat, kino kodini yuboring!",
+                    parse_mode="Markdown", )
                 bot.register_next_step_handler(message, lambda msg: bot_user.cod(msg, bot))
                 return
+
             else:
-                bot.send_message(message.chat.id, "❌ Siz hali ushbu kanalga obuna bo'lmagansiz.",reply_markup=channel_keyboard())
+                bot.send_message(message.chat.id, "❌ Siz ushbu kanalga obuna bo'lmagansiz.",reply_markup=channel_keyboard())
         except Exception as e:
             bot.send_message(message.chat.id, f"⚠️ Xato: {str(e)}")
 

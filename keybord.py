@@ -1,13 +1,18 @@
 from telebot import types
-
+from bot import CHANNEL_USERNAME
 
 def channel_keyboard():
-        markup = types.InlineKeyboardMarkup(row_width=1)
+    markup = types.InlineKeyboardMarkup(row_width=1)
+    for channel in CHANNEL_USERNAME:
+        # Agar channel nomi @ bilan boshlanmasa, qo'shib qo'yish xavfsiz
+        clean_channel = channel if channel.startswith('@') else f"@{channel}"
         markup.add(
-            types.InlineKeyboardButton("📢 @hackerdeveloper01", url="https://t.me/hackerdeveloper01"),
-            types.InlineKeyboardButton("✅ Obuna bo'ldim", callback_data="check_sub")
+            types.InlineKeyboardButton(
+                text=f"📢 {clean_channel}",
+                url=f"https://t.me/{clean_channel.lstrip('@')}"
+            )
         )
-        return markup
+    return markup
 
 def admin_repl():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
@@ -51,22 +56,12 @@ def admin_adds():
     keyboard.add(admin_list,add_admin,admin_destroy)
     keyboard.add(back)
     return keyboard
-def user_menu():
-    keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    cod = types.KeyboardButton(text='Cod')
-    name = types.KeyboardButton(text='nom')
-    offer = types.KeyboardButton(text='takilf')
-
-    back = types.KeyboardButton(text='Ortga')
-    keyboard.add(cod,name)
-    keyboard.add(offer)
-    keyboard.add(back)
-    return keyboard
 def post_cod():
-    keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    cod = types.KeyboardButton(text='Cod')
-    keyboard.add(cod)
-    return keyboard
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)  # klaviatura yaratish
+    btn1 = types.KeyboardButton("🔍 Kod orqali izlash")
+    btn2 = types.KeyboardButton("ℹ️ Ma'lumot")
+    markup.add(btn1, btn2)
+    return markup
 #-----------------------------------------inline----------------------------------------------
 def admin_adds_inline():
     keyboard = types.InlineKeyboardMarkup(row_width=1)  # 1 ustunda
