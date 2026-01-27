@@ -17,10 +17,12 @@ CHANNEL_USERNAME = "@hackerdeveloper01"
 
 MOVIES_FILE = 'movies.json'
 
-USED_IDS = set()
-
 bot = TeleBot(TOKEN)
 
+with open('movies.json', 'r', encoding='utf-8') as file:
+    data = json.load(file)
+
+USED_IDS = {item['id'] for item in data}
 
 @bot.message_handler(commands=['start'])
 def start(message):
@@ -327,11 +329,12 @@ def vidio_viwes(message):
     chat_id = message.chat.id
     if USED_IDS:
         ids_list = ", ".join(map(str, sorted(USED_IDS)))  # tartiblangan
-        bot.send_message(chat_id, f"📁 kino ID lar:\n\n{ids_list}")
-        admin_menu(message)
+        bot.send_message(chat_id, f"📁 kino ID lar:\n\n{ids_list}",reply_markup=admin_reply())
+        bot.register_next_step_handler(message, admin_menu)
+        return
     else:
         bot.send_message(chat_id, "❌ Hali hech qanday ID ishlatilmagan.",reply_markup=admin_reply())
-        admin_menu(message)
+        bot.register_next_step_handler(message, admin_menu)
         return
 
 

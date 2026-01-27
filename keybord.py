@@ -62,6 +62,11 @@ def user_menu():
     keyboard.add(offer)
     keyboard.add(back)
     return keyboard
+def post_cod():
+    keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    cod = types.KeyboardButton(text='Cod')
+    keyboard.add(cod)
+    return keyboard
 #-----------------------------------------inline----------------------------------------------
 def admin_adds_inline():
     keyboard = types.InlineKeyboardMarkup(row_width=1)  # 1 ustunda
